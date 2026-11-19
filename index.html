@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Domain Adaptation Benchmark for Multi-site Parasite Detection in Biological Imaging">
+  <meta name="keywords"
+        content="Domain Adaptation, Object Detection, Malaria, Parasitology, DAOD">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>DAOD Benchmark for Multi-Site Parasite Detection</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: "Google Sans", sans-serif;
+    }
+
+    .publication-title {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    .hero-image {
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    }
+
+    .section-image {
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    a.cite {
+      color: #3273dc;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    a.cite:hover {
+      text-decoration: underline;
+    }
+
+    .references li {
+      margin-bottom: 0.75rem;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+
+    /* Bulma sets 3rem top/bottom on .section: reduce the gap between blocks */
+    .section {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+
+      <div class="has-text-centered">
+
+        <h1 class="title publication-title">
+          Domain Adaptation Benchmark for Multi-site Parasite Detection in Biological Imaging
+        </h1>
+
+        <div class="is-size-5">
+          Zoe Bapt, Aline Cissé, Nicolas Faure, Christophe Ducottet
+        </div>
+
+        <div class="is-size-6 mt-2">
+          VISAPP 2027 Submission
+        </div>
+
+        <div class="mt-5">
+
+          <a href="submitted_version_VISAPP.pdf"
+             class="button is-dark is-rounded">
+            <span class="icon">
+              <i class="fas fa-file-pdf"></i>
+            </span>
+            <span>Paper</span>
+          </a>
+
+          <a href="#here add link to github repo with config files"
+             class="button is-dark is-rounded">
+            <span class="icon">
+              <i class="fab fa-github"></i>
+            </span>
+            <span>Configuration files</span>
+          </a>
+
+          <a href="https://github.com/justinkay/aldi"
+             class="button is-dark is-rounded">
+            <span class="icon">
+              <i class="fab fa-github"></i>
+            </span>
+            <span>Code</span>
+          </a>
+
+          <a href="https://zenodo.org/records/8358829"
+             class="button is-info is-rounded">
+            <span>Dataset</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+
+        <h2 class="title is-3">Abstract</h2>
+
+        <div class="content has-text-justified">
+          Domain-Adaptive Object Detection (DAOD) aims to adapt an object detection model to a new target domain
+        where no annotations are available. In biological imaging and particularly in parasitology, domain adaptation
+        is challenging because there are multiple sources of variability due to the specific characteristics of the samples,
+        their preparation, and the image acquisition setup. This can be an issue since state-of-the-art DAOD methods
+        have been mainly evaluated and tuned on standard datasets while they are known to be very sensitive to
+        hyperparameter values. In this paper, we thus propose a benchmarking method that leverages a parasitology
+        dataset that was previously unused for domain adaptation purposes, combined with a rigorous methodology
+        for evaluating approaches and assessing the impact of hyperparameter selection. We then provide a detailed
+        comparison of four state-of-the-art DAOD methods on the proposed benchmark dataset.
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="dataset">
+
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-3">Benchmark Dataset</h2>
+    
+    <div class="content">
+
+      Existing malaria datasets are generally
+      single-site and unsuitable for domain adaptation studies.
+      We leverage as a multi-domains dataset, an existing multi-site dataset
+      <a class="cite" href="#ref-guemas2024">(Guemas et al., 2024)</a>
+      containing annotated microscopy images collected from several
+      French hospital centers.
+
+      <ul>
+        <li>Three domains: Montpellier (M), Rouen (R), Toulouse (T)</li>
+        <li>Around 3000 annotated images used for experiments, ~1000 per site</li>
+        <li>Four classes used:
+          RBC, WBC, Platelets, Plasmodium</li>
+        <li>Real acquisition variability across hospitals</li>
+        <li>Differences in color distributions, object density and scale</li>
+      </ul>
+
+    </div>
+
+    <figure class="mt-5">
+
+      <img src="images/fig1_colors_no_contours.png"
+          class="section-image"
+          alt="Dataset overview">
+
+      <figcaption class="figure-caption">
+          <strong>Figure 1.</strong> Color description of the datasets. First line corresponds to M, second is R, and last refers to T. (A) 2D histogram
+                  per domain on normalized value of blue (B/(B+R+G) in x-axis) and red (R/(B+R+G) in y-axis) of the pixels. (B) Ten most
+                  abundant colors per domain, computed with K-Means algorithm, and the number of pixels attributed to the centroids. (C)
+                  Sample images per site. (D) Sample bounding boxes: four Plasmodium infected RBC on the left, a platelet on the top right
+                  and a WBC on bottom right.
+      </figcaption>
+
+    </figure>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-3">Evaluated Methods</h2>
+
+        <div class="content">
+
+        <p>
+            To ensure fair comparison, all methods were trained under a unified
+            evaluation framework using existing code from ALDI <a class="cite" href="#ref-kay2025"> (Kay et al., 2025)</a>
+            with identical training conditions.
+        </p>
+
+        <ul>
+            <li><b>Adaptive Teacher (AT)</b></li>
+            <li><b>Masked Image Consistency (MIC)</b></li>
+            <li><b>ALDI++</b></li>
+            <li><b>Aldi-YOLO</b></li>
+        </ul>
+
+        </div>
+
+
+        <img src="images/fig2_archis_ppt.png"
+            class="section-image"
+            alt="Dataset overview">
+
+        <figcaption class="figure-caption">
+            <strong>Figure 2.</strong>
+            Set-up for the four compared method displaying mechanisms used for adaptation (figures inspired from
+            <a class="cite" href="#ref-kay2025">Kay et al., 2025</a>). AT: Faster-RCNN, adversarial alignment loss, hard distillation - MIC: Faster-RCNN, SADA alignment loss, hard
+            distillation, MIC augmentations - ALDI++: Faster-RCNN, soft distillation, MIC augmentations - Aldi-YOLO: YOLOv5,
+            adversarial alignment loss, soft distillation, MIC augmentations.
+
+        </figcaption>
+
+  </div>
+
+</section>
+
+<section class="section">  
+
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-3">Evaluation Protocol</h2>
+
+    <div class="content">
+
+    <p>
+        We evaluate domain adaptation under a realistic setting where labels are
+        available only for the source domain, while target-domain images remain
+        unlabeled during training.
+    </p>
+
+    <p>
+        Experiments are conducted on all source-target pairs across the three
+        acquisition sites. Performance is measured using AP50.
+    </p>
+
+    <ul>
+        <li><b>Baseline:</b> training on source data only.</li>
+        <li><b>Oracle:</b> training with labels from both source and target domains.</li>
+        <li><b>Adapt (Last):</b> evaluation of the final model checkpoint.</li>
+        <li><b>Adapt (Best):</b> evaluation of the checkpoint with the highest target validation performance.</li>
+    </ul>
+
+    <p>
+        This protocol allows fair comparison of adaptation methods while assessing
+        both adaptation effectiveness and training stability.
+    </p>
+
+    </div>
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-3">Results</h2>
+
+    <div class="columns">
+
+      <div class="column">
+
+        <img src="images/fig3_comparison_AP50.png"
+            class="section-image"
+            alt="Dataset overview">
+
+        <figcaption class="figure-caption">
+            <strong>Figure 3.</strong> 
+            AP50 on target test set for Baseline, Adapt (last), Adapt (best) and Oracles, for the 6 source to target pairs (M, R &
+            T) and the four methods (AT, MIC, ALDI++ & Aldi-YOLO).
+
+        </figcaption>
+        
+
+      </div>
+
+    </div>
+
+    <div class="content">
+
+        Overall, we see that: 
+
+      <ul>
+        <li>
+          ALDI++ achieves the most consistent performance.
+        </li>
+        <li>
+          Aldi-YOLO remains competitive across most domain shifts.
+        </li>
+        <li>
+          MIC and AT show greater sensitivity to checkpoint selection.
+        </li>
+        <li>
+          Adaptation difficulty strongly depends on transfer direction.
+        </li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-3">Training Dynamics</h2>
+
+
+        <img src="images/fig4_AP50_curves_all_pairs.png"
+            class="section-image"
+            alt="Dataset overview">
+
+        <figcaption class="figure-caption">
+            <strong>Figure 4.</strong> 
+            AP50 on target test set for Baseline, Adapt (last), Adapt (best) and Oracles, for the 6 source to target pairs (M, R &
+            T) and the four methods (AT, MIC, ALDI++ & Aldi-YOLO).
+
+        </figcaption>
+        
+    <div class="content mt-4">
+
+      <p>
+        Several methods reach optimal performance before the end of training.
+        This highlights the importance of model-selection procedures and
+        demonstrates that reported domain-adaptation gains may depend both
+        on architecture and training protocol.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container is-max-desktop content">
+
+    <h2 class="title">Key Findings</h2>
+
+    <ul>
+      <li>
+        Acquisition-site variability creates substantial domain shifts & performance depends strongly on the source-target pair.
+      </li>
+      <li>
+        Soft distillation contributes to more stable adaptation.
+      </li>
+      <li>
+        ALDI++ and Aldi-YOLO provide the strongest overall performance.
+      </li>
+      <li>
+        Standardized evaluation protocols are essential for fair comparison.
+      </li>
+    </ul>
+
+  </div>
+
+</section>
+
+<section class="section" id="to-cite">
+
+  <div class="container is-max-desktop content">
+
+    <h2 class="title is-3">To Cite</h2>
+
+    <p>
+      If you use this benchmark, the evaluation protocol or the released code,
+      please cite our paper:
+    </p>
+
+<pre><code>@inproceedings{bapt2027daod,
+  title={Domain Adaptation Benchmark for Multi-site Parasite Detection in Biological Imaging},
+  author={Bapt, Zoe and Ciss{\'e}, Aline and Faure, Nicolas and Ducottet, Christophe},
+  booktitle={VISAPP},
+  year={2027}
+}
+</code></pre>
+
+  </div>
+
+</section>
+
+<section class="section" id="bibliography">
+
+  <div class="container is-max-desktop content">
+
+    <h2 class="title is-3">Bibliography</h2>
+
+    <ul class="references">
+
+      <li id="ref-guemas2024">
+        Guemas, E., Routier, B., Ghelfenstein-Ferreira, T., Cordier, C.,
+        Hartuis, S., Marion, B., Bertout, S., Varlet-Marie, E., Costa, D.,
+        and Pasquier, G. (2024).
+        <i>Automatic patient-level recognition of four Plasmodium species on
+        thin blood smear by a real-time detection transformer (RT-DETR)
+        object detection algorithm: a proof-of-concept and evaluation.</i>
+        Microbiology Spectrum, 12(2):e01440–23.
+      </li>
+
+      <li id="ref-kay2025">
+        Kay, J., Haucke, T., Stathatos, S., Deng, S., Young, E., Perona, P.,
+        Beery, S., and Horn, G. V. (2025).
+        <i>Align and distill: Unifying and improving domain adaptive object
+        detection.</i>
+        Transactions on Machine Learning Research.
+      </li>
+
+    </ul>
+
+<pre><code>@article{kay2025aldi,
+  title={Align and Distill: Unifying and Improving Domain Adaptive Object Detection},
+  author={Kay, Justin and Haucke, Timm and Stathatos, Suzanne and Deng, Siqi
+          and Young, Erik and Perona, Pietro and Beery, Sara and Van Horn, Grant},
+  journal={Transactions on Machine Learning Research},
+  year={2025}
+}
+
+@article{guemas2024automatic,
+  title={Automatic patient-level recognition of four Plasmodium species on thin
+         blood smear by a real-time detection transformer (RT-DETR) object
+         detection algorithm: a proof-of-concept and evaluation},
+  author={Guemas, Emilie and Routier, Bruno and Ghelfenstein-Ferreira, Th{\'e}o
+          and Cordier, Camille and Hartuis, Sophie and Marion, Baptiste
+          and Bertout, S{\'e}bastien and Varlet-Marie, Emmanuelle
+          and Costa, Damien and Pasquier, Gr{\'e}goire},
+  journal={Microbiology Spectrum},
+  volume={12},
+  number={2},
+  pages={e01440--23},
+  year={2024}
+}
+</code></pre>
+
+  </div>
+
+</section>
+
+<footer class="footer">
+
+  <div class="content has-text-centered">
+
+    <p>
+      Project page adapted from the Nerfies website template.
+    </p>
+
+    <p>
+      © Authors.
+    </p>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
