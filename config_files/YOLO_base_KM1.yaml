@@ -1,0 +1,12 @@
+_BASE_: "../Base-Yolo.yaml"
+MODEL:
+  YOLO:
+    NUM_CLASSES: 4
+EMA:
+  ENABLED: True
+DATASETS:
+  TRAIN: ("coco_KM_1_train_regrouped", )
+SOLVER:
+  MAX_ITER: 500
+  WARMUP_ITERS: 50
+OUTPUT_DIR: "/out_MIC/KM_1/"

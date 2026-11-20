@@ -1,0 +1,37 @@
+_BASE_: "../Base-RCNN-FPN.yaml"
+MODEL:
+  META_ARCHITECTURE: "ExtraRCNN"
+  WEIGHTS: "base_MIC/KR/model_trial_0.pth"
+  ROI_HEADS:
+    NUM_CLASSES: 4
+DATASETS:
+  TRAIN: ("coco_KR_train_regrouped",)
+  UNLABELED: ("coco_KT_train_regrouped",)
+  BATCH_CONTENTS: ("labeled_weak", "unlabeled_strong",)
+  BATCH_RATIOS: (1, 1)
+AUG:
+  LABELED_INCLUDE_RANDOM_ERASING: False
+  UNLABELED_INCLUDE_RANDOM_ERASING: False
+  UNLABELED_MIC_AUG: True
+DOMAIN_ADAPT:
+  LOSSES:
+    QUALITY_LOSS_WEIGHT_ENABLED: True
+  ALIGN:
+    SADA_ENABLED: True
+    TEACHER:
+      ENABLED: True
+  DISTILL:
+    HARD_ROIH_CLS_ENABLED: True
+    HARD_ROIH_REG_ENABLED: False
+    HARD_OBJ_ENABLED: True
+    HARD_RPN_REG_ENABLED: False
+SOLVER:
+  STEPS: (9999,)
+  MAX_ITER: 10000
+  CHECKPOINT_PERIOD: 500
+  BACKWARD_AT_END: False
+  BASE_LR : 0.06
+EMA:
+  ALPHA: 0.9
+  ENABLED: True
+OUTPUT_DIR: "/out_MIC/KR_to_KT/"

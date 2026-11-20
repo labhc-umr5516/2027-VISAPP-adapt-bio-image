@@ -1,0 +1,36 @@
+_BASE_: "../Base-Yolo.yaml"
+MODEL:
+  WEIGHTS: "base_YOLO/KT/model_trial_0.pth"
+  YOLO:
+    NUM_CLASSES: 4
+EMA:
+  ENABLED: True
+DOMAIN_ADAPT:
+  TEACHER:
+    ENABLED: True
+  DISTILL:
+    HARD_ROIH_CLS_ENABLED: False
+    HARD_ROIH_REG_ENABLED: False
+    HARD_OBJ_ENABLED: False
+    HARD_RPN_REG_ENABLED: False
+    ROIH_CLS_ENABLED: True 
+    OBJ_ENABLED: True 
+    ROIH_REG_ENABLED: True 
+    RPN_REG_ENABLED: False
+AUG:
+  LABELED_INCLUDE_RANDOM_ERASING: True
+  UNLABELED_INCLUDE_RANDOM_ERASING: False
+  LABELED_MIC_AUG: False
+  UNLABELED_MIC_AUG: True
+DATASETS:
+  BATCH_CONTENTS: ("labeled_strong", "unlabeled_strong",)
+  BATCH_RATIOS: (1,1)
+  TRAIN: ("coco_KT_train_regrouped",)
+  UNLABELED: ("coco_KM_1_train_regrouped",)
+OUTPUT_DIR: "/out_YOLO/KT_to_KM_1/"
+SOLVER:
+  MAX_ITER: 10000
+  WARMUP_ITERS: 50
+  CHECKPOINT_PERIOD: 500
+TEST:
+  DETECTIONS_PER_IMAGES: 500

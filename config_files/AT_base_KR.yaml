@@ -1,0 +1,26 @@
+_BASE_: "../Base-RCNN-FPN.yaml"
+DOMAIN_ADAPT:
+  ALIGN:
+    IMG_DA_ENABLED: True
+    IMG_DA_IMPL: 'at'
+MODEL:
+  WEIGHTS: "model_final_f10217.pkl"
+  ROI_HEADS:
+    NUM_CLASSES: 4
+  MASK_ON: False
+EMA:
+  ENABLED: True
+DATASETS:
+  TRAIN: ("coco_KR_train_regrouped",)
+DOMAIN_ADAPT:
+  TEACHER:
+    ENABLED: False
+  DISTILL:
+    HARD_ROIH_CLS_ENABLED: False
+    HARD_ROIH_REG_ENABLED: False
+    HARD_OBJ_ENABLED: False
+    HARD_RPN_REG_ENABLED: False
+SOLVER:
+  STEPS: (499,)
+  MAX_ITER: 500
+OUTPUT_DIR: "/out_AT/KR/"

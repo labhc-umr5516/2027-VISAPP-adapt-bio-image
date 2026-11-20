@@ -1,0 +1,30 @@
+_BASE_: "../Base-RCNN-FPN.yaml"
+MODEL:
+  WEIGHTS: "base_AT/KR/model_trial_0.pth"
+  ROI_HEADS:
+    NUM_CLASSES: 4
+  MASK_ON: False
+DOMAIN_ADAPT:
+  ALIGN:
+    IMG_DA_ENABLED: True
+    IMG_DA_IMPL: 'at'
+EMA:
+  ENABLED: True
+DATASETS:
+  TRAIN: ("coco_KR_train_regrouped",)
+  UNLABELED: ("coco_KT_train_regrouped",)
+  BATCH_CONTENTS: ("labeled_weak", "labeled_strong", "unlabeled_strong")
+  BATCH_RATIOS: (1,1,1)
+DOMAIN_ADAPT:
+  TEACHER:
+    ENABLED: True
+  DISTILL:
+    HARD_ROIH_CLS_ENABLED: True
+    HARD_ROIH_REG_ENABLED: False
+    HARD_OBJ_ENABLED: True
+    HARD_RPN_REG_ENABLED: False
+SOLVER:
+  STEPS: (9999,)
+  MAX_ITER: 10000
+  CHECKPOINT_PERIOD: 500
+OUTPUT_DIR: "/out_AT/KR_to_KT/"
