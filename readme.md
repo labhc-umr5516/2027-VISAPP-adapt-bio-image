@@ -20,7 +20,7 @@ Existing malaria datasets are generally single-site and unsuitable for domain ad
 - Real acquisition variability across hospitals
 - Differences in color distributions, object density and scale
 
-![Dataset overview](images/fig1_colors_no_contours.png)
+![Dataset overview](images/fig1_colors_no_contours_light.png)
 
 **Figure 1.** Color description of the datasets. First line corresponds to M, second is R, and last refers to T. (A) 2D histogram per domain on normalized value of blue (B/(B+R+G) in x-axis) and red (R/(B+R+G) in y-axis) of the pixels. (B) Ten most abundant colors per domain, computed with K-Means algorithm, and the number of pixels attributed to the centroids. (C) Sample images per site. (D) Sample bounding boxes: four Plasmodium infected RBC on the left, a platelet on the top right and a WBC on bottom right.
 
@@ -77,6 +77,38 @@ Several methods reach optimal performance before the end of training. This highl
 - Soft distillation contributes to more stable adaptation.
 - ALDI++ and Aldi-YOLO provide the strongest overall performance.
 - Standardized evaluation protocols are essential for fair comparison.
+
+## Composition of the repository
+
+This repository contains two main directories to reproduce our experiments:
+
+- **`data_splits/`**  
+  JSON files in COCO format defining the dataset splits for each domain.
+  - **Domains:** `KM_1` (Montpellier), `KR` (Rouen), `KT` (Toulouse)
+  - **Splits:** `train`, `validation`, `test`  
+  Image filenames match the original dataset available on the [source website](https://zenodo.org/records/8358829).  
+  These files document how images are distributed across splits and domains.
+
+- **`config_files/`**  
+  Configuration files used to train **baselines**, **adaptation models**, and **oracles** for each method.  
+  They were adapted from original configuration files from [main](https://github.com/justinkay/aldi/tree/main/configs) and [extras](https://github.com/justinkay/aldi/tree/extras/configs) branches .
+  To run them in your own environment, update:
+  - `MODEL.WEIGHTS`: path to initialization weights.  
+    Base initialization weights were downloaded from [this ALDI release](https://github.com/justinkay/aldi/releases/tag/v0.0.1), as in the original ALDI configuration files.
+  - `OUTPUT_DIR`: your output directory for logs/checkpoints/results.
+
+Additionally, for training:
+- **ALDI++** and **Aldi-YOLO**: use the [**main**](https://github.com/justinkay/aldi/tree/main) branch of the ALDI repository.
+- **AT** and **MIC**: use the [**extras**](https://github.com/justinkay/aldi/tree/extras) branch of the ALDI repository.
+
+A `requirements.txt` file is available in this repository to help you install the Python dependencies, but know that everything in displayed in aldi [readme](https://github.com/justinkay/aldi/blob/extras/README.md).
+
+All training were done using 
+- CUDA Version: 13.0,  
+- NVIDIA-SMI 580.65.06, 
+- GPU model: NVIDIA A100-SXM4-80GB.
+
+
 
 ## To Cite
 
