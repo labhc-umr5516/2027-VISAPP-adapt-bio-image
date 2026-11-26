@@ -123,9 +123,6 @@ If you use this benchmark, the evaluation protocol or the released code, please 
 
 ## Bibliography
 
-- Guemas, E., Routier, B., Ghelfenstein-Ferreira, T., Cordier, C., Hartuis, S., Marion, B., Bertout, S., Varlet-Marie, E., Costa, D., and Pasquier, G. (2024). *Automatic patient-level recognition of four Plasmodium species on thin blood smear by a real-time detection transformer (RT-DETR) object detection algorithm: a proof-of-concept and evaluation.* Microbiology Spectrum, 12(2):e01440–23.
-- Kay, J., Haucke, T., Stathatos, S., Deng, S., Young, E., Perona, P., Beery, S., and Horn, G. V. (2025). *Align and distill: Unifying and improving domain adaptive object detection.* Transactions on Machine Learning Research.
-
 &nbsp;
 
     @article{kay2025aldi,
