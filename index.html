@@ -175,7 +175,7 @@
 
     <figure class="mt-5">
 
-      <img src="images/fig1_colors_no_contours.png"
+      <img src="images/fig1_colors_no_contours_light.png"
           class="section-image"
           alt="Dataset overview">
 
@@ -358,7 +358,7 @@
 
   <div class="container is-max-desktop content">
 
-    <h2 class="title">Key Findings</h2>
+    <h2 class="title is-3">Key Findings</h2>
 
     <ul>
       <li>
@@ -373,6 +373,69 @@
       <li>
         Standardized evaluation protocols are essential for fair comparison.
       </li>
+    </ul>
+
+  </div>
+
+</section>
+
+<section class="section" id="repository-composition">
+
+  <div class="container is-max-desktop content">
+
+    <h2 class="title is-3">Composition of the repository</h2>
+
+    <p>This repository contains two main directories to reproduce our experiments:</p>
+
+    <ul>
+      <li>
+        <strong><code>data_splits/</code></strong><br>
+        JSON files in COCO format defining the dataset splits for each domain.
+        <ul>
+          <li><strong>Domains:</strong> <code>KM_1</code> (Montpellier), <code>KR</code> (Rouen), <code>KT</code> (Toulouse)</li>
+          <li><strong>Splits:</strong> <code>train</code>, <code>validation</code>, <code>test</code></li>
+        </ul>
+        Image filenames match the original dataset available on the
+        <a href="https://zenodo.org/records/8358829">source website</a>.<br>
+        These files document how images are distributed across splits and domains.
+      </li>
+
+      <li>
+        <strong><code>config_files/</code></strong><br>
+        Configuration files used to train <strong>baselines</strong>, <strong>adaptation models</strong>, and <strong>oracles</strong> for each method.<br>
+        They were adapted from original configuration files from
+        <a href="https://github.com/justinkay/aldi/tree/main/configs">main</a> and
+        <a href="https://github.com/justinkay/aldi/tree/extras/configs">extras</a> branches.<br>
+        To run them in your own environment, update:
+        <ul>
+          <li>
+            <code>MODEL.WEIGHTS</code>: path to initialization weights.<br>
+            Base initialization weights were downloaded from
+            <a href="https://github.com/justinkay/aldi/releases/tag/v0.0.1">this ALDI release</a>,
+            as in the original ALDI configuration files.
+          </li>
+          <li><code>OUTPUT_DIR</code>: your output directory for logs/checkpoints/results.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <p>Additionally, for training:</p>
+    <ul>
+      <li><strong>ALDI++</strong> and <strong>Aldi-YOLO</strong>: use the <a href="https://github.com/justinkay/aldi/tree/main"><strong>main</strong></a> branch of the ALDI repository.</li>
+      <li><strong>AT</strong> and <strong>MIC</strong>: use the <a href="https://github.com/justinkay/aldi/tree/extras"><strong>extras</strong></a> branch of the ALDI repository.</li>
+    </ul>
+
+    <p>
+      A <code>requirements.txt</code> file is available in this repository to help you install the Python dependencies,
+      but note that full details are provided in the ALDI
+      <a href="https://github.com/justinkay/aldi/blob/extras/README.md">README</a>.
+    </p>
+
+    <p>All training were done using:</p>
+    <ul>
+      <li>CUDA Version: 13.0</li>
+      <li>NVIDIA-SMI: 580.65.06</li>
+      <li>GPU model: NVIDIA A100-SXM4-80GB</li>
     </ul>
 
   </div>
