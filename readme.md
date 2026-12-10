@@ -147,4 +147,3 @@ If you use this benchmark, the evaluation protocol or the released code, please 
       pages={e01440--23},
       year={2024}
     }
-
