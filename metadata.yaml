@@ -1,0 +1,19 @@
+images:
+   preview: images/fig3_comparison_AP50.png
+github_topics:
+  - domain-adaptation
+  - benchmark
+  - object-detection
+  - bioimage-analysis
+  - biological-imaging
+  - computer-vision
+  - deep-learning
+  - transfer-learning
+  - microscopy
+  - parasite-detection
+hal: to_come
+notifications:
+  - 1: Zoé Bapt
+  - 2: Christophe Ducottet
+  - 2: Aline Cisse
+  - 2: Nicolas Faure
