@@ -2,9 +2,9 @@
 
 Zoe Bapt, Aline Cissé, Nicolas Faure, Christophe Ducottet
 
-VISAPP 2027 Submission
+VISAPP 2027 Paper
 
-[ Paper](submitted_version_VISAPP.pdf) [ Configuration files](#here%20add%20link%20to%20github%20repo%20with%20config%20files) [ Code](https://github.com/justinkay/aldi) [Dataset](https://zenodo.org/records/8358829)
+📄[[Paper]](submitted_version_VISAPP.pdf) 🌐[[Page]](https://labhc-umr5516.github.io/2027-VISAPP-adapt-bio-image/) 💻[[Code]](https://github.com/justinkay/aldi) 📊[[Dataset]](https://zenodo.org/records/8358829) 
 
 ## Abstract
 
